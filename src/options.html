@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bloqueador Total de Apostas</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Bloqueador Total de Apostas</h1>
+      <p class="description">
+        Bloqueio por lista de domínios + modo estrito por palavras-chave.
+      </p>
+
+      <section class="card">
+        <h2>Trava de desativação</h2>
+        <p class="hint">
+          Para desativar a proteção, é obrigatório iniciar e aguardar o
+          cronômetro. Sempre que você reativar a proteção, o próximo tempo de
+          espera aumenta.
+        </p>
+        <p id="protectionState" class="state"></p>
+        <p id="timerState" class="timer"></p>
+        <div class="actions inline">
+          <button id="startDisableTimerBtn" type="button">
+            Iniciar cronômetro para desativar
+          </button>
+          <button id="disableProtectionBtn" type="button" disabled>
+            Desativar proteção
+          </button>
+          <button id="enableProtectionBtn" type="button" disabled>
+            Reativar proteção
+          </button>
+        </div>
+      </section>
+
+      <section class="card">
+        <label class="toggle">
+          <input id="strictMode" type="checkbox" />
+          <span>Ativar modo estrito (recomendado)</span>
+        </label>
+        <p class="hint">
+          O modo estrito pode bloquear páginas legítimas que contenham termos de
+          aposta no endereço.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Domínios extras para bloquear</h2>
+        <p class="hint">
+          Um domínio por linha. Exemplos: <code>exemplo.bet</code>,
+          <code>cassino-xyz.com</code>, <code>sub.dominio.com</code>
+        </p>
+        <textarea
+          id="domains"
+          rows="14"
+          placeholder="Digite os domínios aqui, um por linha"
+        ></textarea>
+        <div class="actions">
+          <button id="saveBtn">Salvar</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+
+      <section class="card">
+        <h2>Importante</h2>
+        <ul>
+          <li>
+            Nenhuma extensão consegue garantir 100% de bloqueio de "todos os
+            sites" sem manutenção contínua.
+          </li>
+          <li>
+            Para cobertura máxima, use junto com DNS/filtro de rede no roteador
+            e bloqueio parental do sistema.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <script type="module" src="./options.js"></script>
+  </body>
+</html>

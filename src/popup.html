@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>betshield</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main class="popup">
+      <div class="head">
+        <img src="../icon-betshield.png" alt="betshield" class="logo" />
+        <div>
+          <h1>betshield</h1>
+          <p id="protectionState" class="state"></p>
+        </div>
+      </div>
+
+      <p id="timerState" class="timer"></p>
+
+      <div class="actions">
+        <button id="startDisableTimerBtn" type="button">Iniciar cronômetro</button>
+        <button id="disableProtectionBtn" type="button" disabled>Desativar</button>
+        <button id="enableProtectionBtn" type="button" disabled>Reativar</button>
+      </div>
+
+      <p id="status" class="status"></p>
+    </main>
+
+    <script src="./popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "BetShield - Bloqueador de Casas de Apostas",
+  "description": "Bloqueia sites de apostas por domínio e padrões de URL, com atualização manual de lista.",
+  "version": "1.0.0",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "options_page": "src/options.html",
+  "icons": {
+    "16": "icon-betshield.png",
+    "32": "icon-betshield.png",
+    "48": "icon-betshield.png",
+    "128": "icon-betshield.png"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {
+        "id": "default_blocklist",
+        "enabled": true,
+        "path": "data/default-blocklist.json"
+      }
+    ]
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/blocked.html",
+        "src/blocked.css",
+        "src/blocked.js",
+        "icon-betshield.png"
+      ],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "betshield",
+    "default_popup": "src/popup.html",
+    "default_icon": {
+      "16": "icon-betshield.png",
+      "32": "icon-betshield.png",
+      "48": "icon-betshield.png",
+      "128": "icon-betshield.png"
+    }
+  }
+}
